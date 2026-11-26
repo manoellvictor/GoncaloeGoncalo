@@ -118,6 +118,30 @@ export const practiceAreas = [
   },
 ] as const;
 
+/**
+ * Vídeo de apresentação que substitui a imagem de "Como atuamos" na página da
+ * área. Arquivos em public/videos/areas/; `largura`/`altura` são as do MP4 já
+ * na orientação de exibição (o player reserva a proporção antes de carregar).
+ */
+export type VideoArea = {
+  src: string;
+  poster: string;
+  largura: number;
+  altura: number;
+  /** Nome acessível do player. */
+  titulo: string;
+};
+
+export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
+  "direito-do-agronegocio": {
+    src: "/videos/areas/agronegocio-gustavo-morais.mp4",
+    poster: "/videos/areas/agronegocio-gustavo-morais.jpg",
+    largura: 2160,
+    altura: 3840,
+    titulo: "Dr. Gustavo Morais fala sobre a atuação do escritório em Direito do Agronegócio",
+  },
+};
+
 /** Menu principal — ordem fixa em todas as páginas (padroes-de-projeto.md §4). */
 export type NavItem = {
   label: string;

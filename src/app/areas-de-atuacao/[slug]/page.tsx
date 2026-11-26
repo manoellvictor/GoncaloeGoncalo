@@ -3,6 +3,8 @@ import Link from "next/link";
 import { PageTitleBlock } from "@/components/sections/PageTitleBlock";
 import { CtaBanner } from "@/components/sections/CtaBanner";
 import { ImageFrame } from "@/components/ui/ImageFrame";
+import { VideoArea } from "@/components/ui/VideoArea";
+import { videosDasAreas } from "@/lib/site-config";
 import { Eyebrow } from "@/components/ui/SectionHeading";
 import { ArrowLink } from "@/components/ui/ArrowLink";
 import { CheckIcon, DynamicIcon } from "@/components/ui/Icons";
@@ -60,6 +62,43 @@ export default async function PracticeAreaPage({
   if (!area) notFound();
 
   const related = allAreas.filter((item) => item.slug !== area.slug).slice(0, 3);
+  const video = videosDasAreas[area.slug] ?? null;
+
+  const comoAtuamos = (
+    <>
+      <DynamicIcon name={area.icon} width={44} height={44} className="text-gold-700" />
+
+      <h2 className="mt-8 text-h2">Como atuamos</h2>
+      <div aria-hidden="true" className="mt-6 h-px w-16 bg-gold-500" />
+
+      {/* Parágrafos separados por linha em branco no `body` do banco. */}
+      {area.body ? (
+        <div className="mt-8 texto-padrao">
+          {area.body
+            .split(/\n\s*\n/)
+            .filter(Boolean)
+            .map((paragraph, index) => (
+              <p key={index}>{paragraph.trim()}</p>
+            ))}
+        </div>
+      ) : null}
+    </>
+  );
+
+  const servicos =
+    area.services.length > 0 ? (
+      <>
+        <h3 className="text-h3">O que oferecemos</h3>
+        <ul className="mt-6 flex flex-col gap-4">
+          {area.services.map((service) => (
+            <li key={service} className="flex items-start gap-3 text-neutral-700">
+              <CheckIcon width={20} height={20} className="mt-1 shrink-0 text-gold-700" />
+              {service}
+            </li>
+          ))}
+        </ul>
+      </>
+    ) : null;
 
   const breadcrumbs = [
     { name: "Início", path: "/" },
@@ -81,57 +120,39 @@ export default async function PracticeAreaPage({
       {/* --- Posicionamento + serviços --- */}
       <section className="section-y bg-cream-100">
         <div className="container-site">
-          <div className="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
-            <div>
-              <DynamicIcon
-                name={area.icon}
-                width={44}
-                height={44}
-                className="text-gold-700"
+          {video ? (
+            /*
+             * Com vídeo, texto e serviços viram itens separados da grade: no
+             * celular o vídeo entra entre "Como atuamos" e "O que oferecemos";
+             * no desktop ocupa a coluna direita nas duas linhas, alinhado ao
+             * topo como o quadro que substitui.
+             */
+            <div className="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-x-20 lg:gap-y-0">
+              <div className="lg:col-start-1 lg:row-start-1">{comoAtuamos}</div>
+              <VideoArea
+                video={video}
+                className="lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1"
               />
-
-              <h2 className="mt-8 text-h2">Como atuamos</h2>
-              <div aria-hidden="true" className="mt-6 h-px w-16 bg-gold-500" />
-
-              {/* Parágrafos separados por linha em branco no `body` do banco. */}
-              {area.body ? (
-                <div className="mt-8 texto-padrao">
-                  {area.body
-                    .split(/\n\s*\n/)
-                    .filter(Boolean)
-                    .map((paragraph, index) => (
-                      <p key={index}>{paragraph.trim()}</p>
-                    ))}
-                </div>
-              ) : null}
-
-              {area.services.length > 0 ? (
-                <>
-                  <h3 className="mt-14 text-h3">O que oferecemos</h3>
-                  <ul className="mt-6 flex flex-col gap-4">
-                    {area.services.map((service) => (
-                      <li key={service} className="flex items-start gap-3 text-neutral-700">
-                        <CheckIcon
-                          width={20}
-                          height={20}
-                          className="mt-1 shrink-0 text-gold-700"
-                        />
-                        {service}
-                      </li>
-                    ))}
-                  </ul>
-                </>
+              {servicos ? (
+                <div className="lg:col-start-1 lg:row-start-2 lg:mt-14">{servicos}</div>
               ) : null}
             </div>
+          ) : (
+            <div className="grid gap-14 lg:grid-cols-2 lg:items-start lg:gap-20">
+              <div>
+                {comoAtuamos}
+                {servicos ? <div className="mt-14">{servicos}</div> : null}
+              </div>
 
-            <ImageFrame
-              src={area.image_url}
-              alt=""
-              ratio="portrait"
-              className="rounded-lg lg:sticky lg:top-28"
-              sizes="(min-width: 1024px) 50vw, 100vw"
-            />
-          </div>
+              <ImageFrame
+                src={area.image_url}
+                alt=""
+                ratio="portrait"
+                className="rounded-lg lg:sticky lg:top-28"
+                sizes="(min-width: 1024px) 50vw, 100vw"
+              />
+            </div>
+          )}
         </div>
       </section>
 
