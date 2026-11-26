@@ -29,7 +29,7 @@ export type AreaPublicacao = {
 const NOMES_CURTOS: Record<string, { chave: string; nome: AreaArtigo }> = {
   "direito-tributario": { chave: "tributario", nome: "Tributário" },
   "direito-civil": { chave: "civel", nome: "Cível" },
-  "direito-contratual": { chave: "contratual", nome: "Contratual" },
+  "direito-imobiliario": { chave: "imobiliario", nome: "Imobiliário" },
   "direito-empresarial": { chave: "empresarial", nome: "Empresarial" },
   "direito-administrativo": { chave: "administrativo", nome: "Administrativo" },
   "direito-trabalhista": { chave: "trabalhista", nome: "Trabalhista" },

@@ -9,7 +9,7 @@ import type { AreaArtigo, StatusArtigo, TipoArtigo } from "@/lib/supabase/databa
 export const AREAS: readonly AreaArtigo[] = [
   "Tributário",
   "Cível",
-  "Contratual",
+  "Imobiliário",
   "Empresarial",
   "Administrativo",
   "Trabalhista",

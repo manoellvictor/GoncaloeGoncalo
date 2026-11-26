@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
         destination: "/areas-de-atuacao",
         permanent: true,
       },
+      // Direito Contratual virou Direito Imobiliário; preserva links compartilhados.
+      {
+        source: "/areas-de-atuacao/direito-contratual",
+        destination: "/areas-de-atuacao/direito-imobiliario",
+        statusCode: 301,
+      },
     ];
   },
 };

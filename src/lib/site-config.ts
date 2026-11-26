@@ -82,10 +82,10 @@ export const practiceAreas = [
     azulejo: { padrao: "circulos", fundo: "escuro", dourado: true },
   },
   {
-    slug: "direito-contratual",
-    title: "Direito Contratual",
-    shortDescription: "Elaboração, revisão e negociação de contratos.",
-    icon: "shield-check",
+    slug: "direito-imobiliario",
+    title: "Direito Imobiliário",
+    shortDescription: "Regularização de imóveis, compra e venda, usucapião e conflitos de posse e propriedade.",
+    icon: "home",
     azulejo: { padrao: "flores", fundo: "claro", dourado: false },
   },
   {
@@ -174,6 +174,13 @@ export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
     largura: 1080,
     altura: 1920,
     titulo: "Dr. Gabriel Veloso fala sobre a atuação do escritório em Direito Administrativo",
+  },
+  "direito-imobiliario": {
+    src: "/videos/areas/direito-imobiliario-dra-paloma.mp4",
+    poster: "/videos/areas/direito-imobiliario-dra-paloma.jpg",
+    largura: 1080,
+    altura: 1920,
+    titulo: "Dra. Paloma Gonçalo fala sobre a atuação do escritório em Direito Imobiliário",
   },
 };
 

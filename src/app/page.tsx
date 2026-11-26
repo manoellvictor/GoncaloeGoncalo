@@ -91,7 +91,7 @@ export default async function HomePage() {
                   esclarecemos as opções e orientamos os próximos passos.
                 </p>
                 <p>
-                  Atuamos nas áreas de Direito Tributário, Cível, Contratual,
+                  Atuamos nas áreas de Direito Tributário, Cível, Imobiliário,
                   Empresarial, Administrativo, Trabalhista e do Agronegócio, com uma
                   estratégia definida a partir das particularidades de cada caso e das
                   prioridades de cada cliente.

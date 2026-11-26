@@ -43,7 +43,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/artigos">) 
   return pageMetadata({
     title: titulo,
     description:
-      "Artigos e notícias da equipe do Gonçalo & Gonçalo Advogados sobre direito tributário, cível, contratual e empresarial, explicados com clareza e objetividade.",
+      "Artigos e notícias da equipe do Gonçalo & Gonçalo Advogados sobre direito tributário, cível, imobiliário e empresarial, explicados com clareza e objetividade.",
     path: hrefListagem({ area: area?.chave, pagina }),
   });
 }

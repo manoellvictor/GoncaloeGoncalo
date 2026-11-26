@@ -208,7 +208,7 @@ export type Database = {
 export type AreaArtigo =
   | "Tributário"
   | "Cível"
-  | "Contratual"
+  | "Imobiliário"
   | "Empresarial"
   | "Administrativo"
   | "Trabalhista"
