@@ -136,15 +136,15 @@ export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
   "direito-do-agronegocio": {
     src: "/videos/areas/agronegocio-gustavo-morais.mp4",
     poster: "/videos/areas/agronegocio-gustavo-morais.jpg",
-    largura: 2160,
-    altura: 3840,
+    largura: 1080,
+    altura: 1920,
     titulo: "Dr. Gustavo Morais fala sobre a atuação do escritório em Direito do Agronegócio",
   },
   "direito-trabalhista": {
     src: "/videos/areas/trabalhista-rafaela-felizardo.mp4",
     poster: "/videos/areas/trabalhista-rafaela-felizardo.jpg",
-    largura: 2160,
-    altura: 3840,
+    largura: 1080,
+    altura: 1920,
     titulo: "Dra. Rafaela Felizardo fala sobre a atuação do escritório em Direito Trabalhista",
   },
 };
