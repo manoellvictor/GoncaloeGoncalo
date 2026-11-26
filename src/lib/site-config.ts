@@ -147,6 +147,34 @@ export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
     altura: 1920,
     titulo: "Dra. Rafaela Felizardo fala sobre a atuação do escritório em Direito Trabalhista",
   },
+  "direito-civil": {
+    src: "/videos/areas/civel-brenda-frazao.mp4",
+    poster: "/videos/areas/civel-brenda-frazao.jpg",
+    largura: 1080,
+    altura: 1920,
+    titulo: "Dra. Brenda Frazão fala sobre a atuação do escritório em Direito Civil",
+  },
+  "direito-empresarial": {
+    src: "/videos/areas/empresarial-luiza-goncalo.mp4",
+    poster: "/videos/areas/empresarial-luiza-goncalo.jpg",
+    largura: 1080,
+    altura: 1920,
+    titulo: "Dra. Luiza Gonçalo fala sobre a atuação do escritório em Direito Empresarial",
+  },
+  "direito-tributario": {
+    src: "/videos/areas/tributario-paloma-goncalo.mp4",
+    poster: "/videos/areas/tributario-paloma-goncalo.jpg",
+    largura: 1080,
+    altura: 1920,
+    titulo: "Dra. Paloma Gonçalo fala sobre a atuação do escritório em Direito Tributário",
+  },
+  "direito-administrativo": {
+    src: "/videos/areas/administrativo-gabriel-veloso.mp4",
+    poster: "/videos/areas/administrativo-gabriel-veloso.jpg",
+    largura: 1080,
+    altura: 1920,
+    titulo: "Dr. Gabriel Veloso fala sobre a atuação do escritório em Direito Administrativo",
+  },
 };
 
 /** Menu principal — ordem fixa em todas as páginas (padroes-de-projeto.md §4). */
