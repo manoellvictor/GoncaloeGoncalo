@@ -140,6 +140,13 @@ export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
     altura: 3840,
     titulo: "Dr. Gustavo Morais fala sobre a atuação do escritório em Direito do Agronegócio",
   },
+  "direito-trabalhista": {
+    src: "/videos/areas/trabalhista-rafaela-felizardo.mp4",
+    poster: "/videos/areas/trabalhista-rafaela-felizardo.jpg",
+    largura: 2160,
+    altura: 3840,
+    titulo: "Dra. Rafaela Felizardo fala sobre a atuação do escritório em Direito Trabalhista",
+  },
 };
 
 /** Menu principal — ordem fixa em todas as páginas (padroes-de-projeto.md §4). */
