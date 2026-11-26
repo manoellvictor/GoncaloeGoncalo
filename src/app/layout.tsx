@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -16,13 +17,18 @@ const playfair = Playfair_Display({
   weight: ["500", "600", "700"],
 });
 
-/* Serifada editorial: títulos e citações da home (Hero, Quem Somos, CTA). */
-const cormorant = Cormorant_Garamond({
+/* Serifada editorial: títulos e citações da home (Hero, Quem Somos, CTA).
+   Servida do próprio site (arquivos variáveis do Google Fonts, subset latin,
+   licença OFL): o download via next/font/google quebrava o build na Vercel
+   depois que o Google passou a entregar a Cormorant como fonte variável. */
+const cormorant = localFont({
   variable: "--font-cormorant",
-  subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500"],
-  style: ["normal", "italic"],
+  src: [
+    { path: "./fonts/cormorant-garamond-latin.woff2", weight: "300 500", style: "normal" },
+    { path: "./fonts/cormorant-garamond-latin-italic.woff2", weight: "300 500", style: "italic" },
+  ],
+  fallback: ["Georgia", "serif"],
 });
 
 const inter = Inter({
