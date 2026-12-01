@@ -33,7 +33,7 @@ export function VideoArea({
       <video
         className="block h-auto w-full rounded-lg bg-primary-900"
         style={{ aspectRatio: `${video.largura} / ${video.altura}` }}
-        src={video.src}
+        src={video.alternativas?.length ? undefined : video.src}
         poster={video.poster}
         width={video.largura}
         height={video.altura}
@@ -43,6 +43,14 @@ export function VideoArea({
         aria-label={video.titulo}
         title={video.titulo}
       >
+        {video.alternativas?.length ? (
+          <>
+            {video.alternativas.map((alt) => (
+              <source key={alt.src} src={alt.src} type={alt.type} />
+            ))}
+            <source src={video.src} type="video/mp4" />
+          </>
+        ) : null}
         <a href={video.src}>Assistir ao vídeo: {video.titulo}</a>
       </video>
     </div>

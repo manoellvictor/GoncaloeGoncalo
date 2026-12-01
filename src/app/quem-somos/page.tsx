@@ -3,7 +3,9 @@ import { CtaBanner } from "@/components/sections/CtaBanner";
 import { StatCard } from "@/components/cards/StatCard";
 import { ImageFrame } from "@/components/ui/ImageFrame";
 import { Eyebrow } from "@/components/ui/SectionHeading";
+import { VideoArea } from "@/components/ui/VideoArea";
 import { pageMetadata } from "@/lib/seo";
+import { videoInstitucional } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Quem Somos",
@@ -52,6 +54,27 @@ export default function QuemSomosPage() {
         title="Mais que Direito. Resultados Duradouros."
         description="Um escritório construído sobre a convicção de que a melhor advocacia é aquela que evita o problema antes de precisar resolvê-lo."
       />
+
+      {/* --- Vídeo institucional: as sócias contam a história --- */}
+      <section className="section-y bg-white">
+        <div className="container-site">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
+            <div>
+              <Eyebrow>Em Vídeo</Eyebrow>
+              <h2 className="mt-4 text-h2">Nossa história, contada pelas sócias</h2>
+              <div aria-hidden="true" className="mt-6 h-px w-16 bg-gold-500" />
+              <div className="mt-8 texto-padrao">
+                <p>
+                  A Dra. Paloma Gonçalo e a Dra. Luiza Gonçalo, sócias fundadoras,
+                  falam sobre como o escritório começou, a evolução da equipe ao
+                  longo dos anos e o cuidado em receber cada cliente.
+                </p>
+              </div>
+            </div>
+            <VideoArea video={videoInstitucional} />
+          </div>
+        </div>
+      </section>
 
       {/* --- História --- */}
       <section className="section-y bg-cream-100">

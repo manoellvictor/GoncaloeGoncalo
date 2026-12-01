@@ -130,6 +130,12 @@ export type VideoArea = {
   altura: number;
   /** Nome acessível do player. */
   titulo: string;
+  /**
+   * Versões alternativas, em ordem de preferência, tentadas antes de `src`
+   * (ex.: AV1, mais leve). O navegador usa a primeira cujo `type` (com
+   * `codecs`) ele decodifica; `src` fica como reserva em H.264, que todos tocam.
+   */
+  alternativas?: readonly { src: string; type: string }[];
 };
 
 export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
@@ -182,6 +188,26 @@ export const videosDasAreas: Readonly<Record<string, VideoArea>> = {
     altura: 1920,
     titulo: "Dra. Paloma Gonçalo fala sobre a atuação do escritório em Direito Imobiliário",
   },
+};
+
+/**
+ * Vídeo institucional da página Quem Somos: as sócias fundadoras contam a
+ * história do escritório (6 min 49 s). Por ser longo, vai em AV1 (mais leve)
+ * com reserva em H.264 para aparelhos sem decodificador AV1. Ambos 1080x1920,
+ * com +faststart: começam a tocar antes de baixar o arquivo inteiro.
+ */
+export const videoInstitucional: VideoArea = {
+  src: "/videos/institucional/historia-paloma-e-luiza.mp4",
+  poster: "/videos/institucional/historia-paloma-e-luiza.jpg",
+  largura: 1080,
+  altura: 1920,
+  titulo: "Dra. Paloma Gonçalo e Dra. Luiza Gonçalo contam a história do escritório",
+  alternativas: [
+    {
+      src: "/videos/institucional/historia-paloma-e-luiza-av1.mp4",
+      type: 'video/mp4; codecs="av01.0.08M.10"',
+    },
+  ],
 };
 
 /** Menu principal — ordem fixa em todas as páginas (padroes-de-projeto.md §4). */
