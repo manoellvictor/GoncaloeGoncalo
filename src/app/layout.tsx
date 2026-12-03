@@ -7,6 +7,7 @@ import { Footer } from "@/components/layout/Footer";
 import { CookieBanner } from "@/components/layout/CookieBanner";
 import { ChromePublico } from "@/components/layout/ChromePublico";
 import { siteConfig } from "@/lib/site-config";
+import { imagemCompartilhamento } from "@/lib/seo";
 
 /* Tipografia de design-system.md §3: serifada elegante para display/headings,
    sans de alta legibilidade para corpo e UI. */
@@ -49,7 +50,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     locale: "pt_BR",
     type: "website",
+    images: [imagemCompartilhamento],
   },
+  twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
 };
 

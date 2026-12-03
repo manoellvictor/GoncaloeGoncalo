@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { siteConfig, contact, social } from "./site-config";
 
+/** Imagem padrão da prévia de link (WhatsApp, redes sociais): selo sobre navy. */
+export const imagemCompartilhamento = {
+  url: "/images/compartilhamento.png",
+  width: 1200,
+  height: 630,
+  alt: `Selo ${siteConfig.name}`,
+};
+
 /**
  * Rede de segurança para descriptions vindas do banco sem `meta_description`
  * preenchida: corta em fronteira de palavra para não estourar os 160
@@ -59,8 +67,9 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: "pt_BR",
       ...(article ? { type: "article", ...article } : { type: "website" }),
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: image ? [{ url: image }] : [imagemCompartilhamento],
     },
+    twitter: { card: "summary_large_image" },
   };
 }
 
