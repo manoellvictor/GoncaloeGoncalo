@@ -12,7 +12,7 @@ export const siteConfig = {
   tagline: "Mais que Direito. Resultados Duradouros.",
   description:
     "Escritório boutique que une tradição jurídica e visão contemporânea. Consultoria e contencioso para empresas e pessoas físicas.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://advocaciagoncalo.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://goncaloegoncalo.com.br",
 } as const;
 
 /** Dados de contato oficiais do escritório. */
