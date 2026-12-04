@@ -6,7 +6,7 @@ import { exigirEscritorio } from "@/lib/supabase/sessao";
 
 /**
  * Telas do painel com login (lista e editor): barra com "Meus artigos",
- * "Ver o site" e "Sair". A sessão é conferida aqui no servidor, além do proxy.
+ * "Contas", "Ver o site" e "Sair". A sessão é conferida aqui no servidor, além do proxy.
  */
 export default async function PainelLayout({ children }: LayoutProps<"/admin">) {
   await exigirEscritorio();
@@ -37,6 +37,9 @@ export default async function PainelLayout({ children }: LayoutProps<"/admin">) 
           <nav aria-label="Painel" className="flex items-center gap-1">
             <Link href="/admin" className={link}>
               Meus artigos
+            </Link>
+            <Link href="/admin/contas" className={link}>
+              Contas
             </Link>
             <a href="/artigos" target="_blank" rel="noopener noreferrer" className={link}>
               Ver o site

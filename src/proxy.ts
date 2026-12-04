@@ -13,7 +13,12 @@ import { NextResponse, type NextRequest } from "next/server";
  */
 
 /** Telas que precisam abrir sem login. */
-const PUBLICAS = ["/admin/login", "/admin/esqueci-senha", "/admin/auth/callback"];
+const PUBLICAS = [
+  "/admin/login",
+  "/admin/criar-conta",
+  "/admin/esqueci-senha",
+  "/admin/auth/callback",
+];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

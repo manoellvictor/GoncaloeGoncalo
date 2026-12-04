@@ -10,6 +10,8 @@ const AVISOS: Record<string, string> = {
   saiu: "Você saiu do painel.",
   link: "Este link expirou ou já foi usado. Peça um novo em “Esqueci minha senha”.",
   "sem-acesso": "Esta conta não tem acesso ao painel.",
+  confirmado:
+    "Se você já clicou no link de confirmação, sua conta está ativa: entre com o e-mail e a senha. Se o link expirou, cadastre-se de novo para receber outro.",
 };
 
 export default async function LoginPage({ searchParams }: PageProps<"/admin/login">) {
@@ -63,6 +65,15 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
           className="inline-flex min-h-11 items-center text-small font-semibold text-gold-700 underline underline-offset-2"
         >
           Esqueci minha senha
+        </Link>
+      </p>
+      <p className="mt-1 text-center text-small text-neutral-600">
+        Ainda não tem conta?{" "}
+        <Link
+          href="/admin/criar-conta"
+          className="inline-flex min-h-11 items-center font-semibold text-gold-700 underline underline-offset-2"
+        >
+          Criar conta com e-mail institucional
         </Link>
       </p>
     </CaixaAcesso>

@@ -195,6 +195,19 @@ export type Database = {
     Views: { [_ in never]: never };
     Functions: {
       e_escritorio: { Args: Record<string, never>; Returns: boolean };
+      email_institucional: { Args: { email: string }; Returns: boolean };
+      listar_contas_painel: {
+        Args: Record<string, never>;
+        Returns: {
+          id: string;
+          email: string;
+          criado_em: string;
+          confirmado: boolean;
+          ultimo_acesso: string | null;
+          tem_acesso: boolean;
+        }[];
+      };
+      remover_conta_painel: { Args: { conta: string }; Returns: undefined };
     };
     Enums: {
       area_artigo: AreaArtigo;

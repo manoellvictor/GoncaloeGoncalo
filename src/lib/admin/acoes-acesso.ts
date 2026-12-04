@@ -2,12 +2,13 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { DOMINIO_INSTITUCIONAL, eEmailInstitucional } from "@/lib/admin/dominio";
 import { siteConfig } from "@/lib/site-config";
 import { criarClienteSessao, eContaDoEscritorio, exigirEscritorio } from "@/lib/supabase/sessao";
 
 /**
- * Entrar, sair e trocar a senha da conta única do escritório. Mensagens em
- * português simples; nenhuma revela se um e-mail existe ou não.
+ * Criar conta, entrar, sair e trocar a senha das contas do escritório.
+ * Mensagens em português simples; nenhuma revela se um e-mail existe ou não.
  */
 
 export type EstadoFormulario = { erro?: string; ok?: string };
@@ -34,7 +35,9 @@ export async function entrar(
       erro:
         error.code === "invalid_credentials"
           ? "E-mail ou senha incorretos."
-          : "Não foi possível entrar. Verifique sua conexão e tente de novo.",
+          : error.code === "email_not_confirmed"
+            ? "Confirme seu e-mail antes de entrar: clique no link que enviamos para a sua caixa institucional."
+            : "Não foi possível entrar. Verifique sua conexão e tente de novo.",
     };
   }
   if (!eContaDoEscritorio(data.user)) {
@@ -43,6 +46,56 @@ export async function entrar(
   }
 
   redirect(destinoSeguro(formulario.get("proximo")));
+}
+
+/**
+ * Cadastro com e-mail institucional. A conta nasce sem acesso: o banco só a
+ * libera quando a pessoa clica no link de confirmação enviado para o e-mail
+ * (gatilho liberar_conta_institucional). Outros domínios são recusados aqui e,
+ * de novo, pelo banco.
+ */
+export async function criarConta(
+  _anterior: EstadoFormulario,
+  formulario: FormData,
+): Promise<EstadoFormulario> {
+  const email = String(formulario.get("email") ?? "").trim().toLowerCase();
+  const senha = String(formulario.get("senha") ?? "");
+  const confirmacao = String(formulario.get("confirmacao") ?? "");
+
+  if (!email || !senha) return { erro: "Informe o e-mail e a senha." };
+  if (!eEmailInstitucional(email)) {
+    return { erro: `Use o seu e-mail institucional (@${DOMINIO_INSTITUCIONAL}).` };
+  }
+  if (senha.length < 8) return { erro: "A senha precisa ter pelo menos 8 caracteres." };
+  if (senha !== confirmacao) return { erro: "As duas senhas não são iguais." };
+
+  const origem = (await headers()).get("origin") ?? siteConfig.url;
+  const supabase = await criarClienteSessao();
+  const { error } = await supabase.auth.signUp({
+    email,
+    password: senha,
+    options: { emailRedirectTo: `${origem}/admin/auth/callback?origem=cadastro` },
+  });
+
+  if (error) {
+    if (error.code === "signup_disabled") {
+      return { erro: "O cadastro de novas contas está fechado no momento. Fale com o responsável pelo site." };
+    }
+    if (error.code === "weak_password") {
+      return { erro: "Escolha uma senha mais forte, com letras e números." };
+    }
+    if (error.code === "over_email_send_rate_limit" || error.status === 429) {
+      return { erro: "Muitos cadastros em pouco tempo. Tente de novo em alguns minutos." };
+    }
+    return { erro: "Não foi possível criar a conta agora. Tente de novo em alguns minutos." };
+  }
+
+  // Sem sessão: o acesso só vem depois da confirmação do e-mail. A mesma
+  // resposta vale para e-mail já cadastrado (o Supabase não revela isso).
+  // Sem signOut aqui: ele apagaria o cookie que o link de confirmação usa.
+  return {
+    ok: `Enviamos um link de confirmação para ${email}. Clique nele para ativar a conta e depois entre com a sua senha. Confira também a caixa de spam.`,
+  };
 }
 
 export async function sair() {

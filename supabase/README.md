@@ -18,11 +18,30 @@ Seis artigos de exemplo na tabela `artigos`, **só para ambiente local**: o
 Supabase CLI roda este arquivo em `supabase start` / `supabase db reset`. Ele
 nunca é aplicado no projeto de produção.
 
-## Conta do escritório
+## Contas do escritório
 
-O painel `/admin` aceita uma única conta, marcada com
-`app_metadata.escritorio = true` (função `public.e_escritorio()`). Depois de
-criar a conta em Authentication → Users, marque-a no SQL Editor:
+O painel `/admin` aceita as contas marcadas com `app_metadata.escritorio = true`
+(função `public.e_escritorio()`). Desde a migração `cadastro_email_institucional`:
+
+- **Só e-mails `@goncaloegoncalo.com`** podem ser cadastrados — o gatilho
+  `barrar_email_externo` recusa qualquer outro domínio, inclusive pelo painel do
+  Supabase. Para mudar o domínio, altere `public.email_institucional()` e
+  `src/lib/admin/dominio.ts`.
+- A pessoa se cadastra em `/admin/criar-conta` e recebe um link de confirmação.
+  Ao clicar, o gatilho `liberar_conta_institucional` marca a conta como do
+  escritório. Sem confirmar, não entra.
+- Em `/admin/contas` o escritório vê as contas e remove quem saiu
+  (`listar_contas_painel` e `remover_conta_painel`).
+
+Requisitos no painel do Supabase (Authentication):
+
+- **Allow new users to sign up** ligado (senão o cadastro responde "fechado").
+- **Confirm email** ligado — sem ele, ninguém recebe acesso automaticamente.
+- **SMTP próprio** configurado: o envio padrão do Supabase só entrega para os
+  membros da organização e tem limite baixo por hora.
+- `https://goncaloegoncalo.com.br/admin/auth/callback` na lista de Redirect URLs.
+
+Para marcar uma conta à mão (ex.: e-mail fora do domínio já existente):
 
 ```sql
 update auth.users
