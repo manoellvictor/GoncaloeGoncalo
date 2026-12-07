@@ -54,6 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
+  // Comprova a posse do site no Google Search Console (propriedade "Prefixo do URL")
+  verification: { google: "owqoX-tsI3QM90KQW20Oy8eYRgzrv47ZhAwDbGwvRxg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
